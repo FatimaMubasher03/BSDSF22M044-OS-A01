@@ -26,3 +26,16 @@ $(TARGET): $(OBJ_MAIN) $(LIB)
 clean:
 	rm -f *.o $(TARGET) ../lib/libmyutils.a
 
+
+
+PREFIX=/usr/local
+BINDIR=$(PREFIX)/bin
+MANDIR=$(PREFIX)/share/man/man3
+
+install: all
+	sudo mkdir -p $(BINDIR)
+	sudo cp ../bin/client_static $(BINDIR)
+	sudo cp ../bin/client_dynamic $(BINDIR)
+	sudo mkdir -p $(MANDIR)
+	sudo cp ../man/man3/client.1 $(MANDIR)
+
