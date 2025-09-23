@@ -3,7 +3,7 @@
 ## 1. Linking rule $(TARGET): $(OBJECTS)
 This tells `make` to build the target executable (`TARGET`) from the object files (`OBJECTS`).  
 
-- **Direct linking:** We compile each `.c` file into a `.o` object file and then link them into `bin/client`.  
+- **Direct linking:** Each `.c` file is compiled into a `.o` object file and then linked into `bin/client`.  
 - **Difference from a library:** A library `.a` file can be reused across projects, whereas here the `.o` files are linked directly for this project only.
 
 ---
@@ -63,3 +63,28 @@ This tells `make` to build the target executable (`TARGET`) from the object file
 - Linked **executable** `client_static` against the static library.  
 - Updated **Makefiles** for library build.  
 - `static-build` branch with commits, tag `v0.2.1-static`, and GitHub release with attached binaries (`libmyutils.a` and `client_static`).
+
+---
+
+# Feature-4: Dynamic Library Build Report
+
+## 1. Purpose of `-fPIC`
+- **Position-Independent Code** allows the shared library to be loaded at any memory address.  
+- Essential for creating `.so` files.
+
+## 2. Size Difference
+- **Static executable:** larger because library code is included in the binary.  
+- **Dynamic executable:** smaller because library code is loaded at runtime.
+
+## 3. LD_LIBRARY_PATH
+- Temporary environment variable that tells the OS where to find custom shared libraries.  
+- Without it, the loader cannot locate `libmyutils.so`.  
+- Shows dynamic linking depends on runtime library paths.
+
+---
+
+## ✅ Outcome of Feature-4
+- Created **dynamic/shared library** `libmyutils.so`.  
+- Linked **executable** `client_dynamic` against the shared library.  
+- Verified dynamic linking with `LD_LIBRARY_PATH` and `ldd`.  
+- `dynamic-build` branch with commits, tag `v0.3.1-dynamic`, and GitHub release with attached binaries (`libmyutils.so` and `client_dynamic`).
